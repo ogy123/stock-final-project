@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>질문1 · 시가총액 순위 변화</title>
+<style>
+  :root { color-scheme: light dark; --bg:#ffffff; --fg:#1f2328; --muted:#656d76; --grid:#d8dee4; --card:#f6f8fa;
+          --stay:#3b6fb6; --drop:#d9483b; --enter:#2e8b57; --none:#8c959f; --hi:#f59e0b; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#0d1117; --fg:#e6edf3; --muted:#9198a1; --grid:#30363d; --card:#161b22;
+          --stay:#6ea8fe; --drop:#ff7b72; --enter:#56d364; --none:#8b949e; --hi:#f0b429; } }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:16px; background:var(--bg); color:var(--fg);
+         font-family: "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif; line-height:1.5; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .sub { color:var(--muted); font-size:13px; margin:0 0 12px; }
+  .controls { display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; margin:0 0 10px; }
+  label { font-size:14px; } select { font-size:14px; padding:3px 6px; background:var(--card); color:var(--fg); border:1px solid var(--grid); border-radius:6px; }
+  .summary { font-size:15px; margin:6px 0 12px; } .summary b { font-weight:700; }
+  .row { display:flex; flex-wrap:wrap; gap:16px; align-items:flex-start; }
+  .panel { background:var(--card); border:1px solid var(--grid); border-radius:10px; padding:10px; }
+  .left { flex: 1 1 520px; min-width:300px; } .right { flex: 1 1 360px; min-width:280px; }
+  .panel h2 { font-size:15px; margin:0 0 6px; }
+  svg { width:100%; height:auto; display:block; }
+  .axis text { fill:var(--muted); font-size:11px; } .axis line, .axis path { stroke:var(--grid); }
+  .legend { display:flex; flex-wrap:wrap; gap:4px 14px; font-size:12px; color:var(--muted); margin-top:6px; }
+  .legend i { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:4px; vertical-align:-1px; }
+  .bar { display:flex; align-items:center; gap:8px; margin:3px 0; cursor:default; font-size:13px; }
+  .bar .name { width:150px; flex:none; text-align:right; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .bar .fill { height:16px; background:var(--enter); border-radius:3px; min-width:4px; }
+  .bar .cnt { color:var(--muted); font-size:12px; }
+  .bar.dim { opacity:.3; }
+  .lists { display:flex; flex-wrap:wrap; gap:16px; margin-top:16px; }
+  .lists .panel { flex:1 1 380px; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th, td { text-align:left; padding:3px 6px; border-bottom:1px solid var(--grid); } th { color:var(--muted); font-weight:600; }
+  td.num { text-align:right; white-space:nowrap; }
+  #tip { position:fixed; pointer-events:none; z-index:10; display:none; max-width:280px; padding:8px 10px; font-size:13px;
+         background:#111827; color:#f9fafb; border-radius:8px; box-shadow:0 4px 14px rgba(0,0,0,.35); }
+  #tip b { font-size:14px; } #tip .m { color:#cbd5e1; }
+  .note { color:var(--muted); font-size:12px; margin-top:14px; }
+</style>
+</head>
+<body>
+<h1>질문 1 · 시가총액 순위는 2년 반 동안 얼마나 바뀌었는가</h1>
+<p class="sub" id="sub"></p>
+
+<div class="controls">
+  <label>비교할 상위 종목 수
+    <select id="topn">
+      <option value="10">상위 10</option><option value="20">상위 20</option>
+      <option value="30" selected>상위 30</option><option value="50">상위 50</option><option value="100">상위 100</option>
+    </select>
+  </label>
+  <label>강조할 업종
+    <select id="sector"><option value="">(전체)</option></select>
+  </label>
+</div>
+<div class="summary" id="summary"></div>
+
+<div class="row">
+  <div class="panel left">
+    <h2 id="lefttitle"></h2>
+    <svg id="scatter" viewBox="0 0 640 520" role="img" aria-label="시가총액 순위 변화 산점도"></svg>
+    <div class="legend">
+      <span><i style="background:var(--stay)"></i>상위권 유지</span>
+      <span><i style="background:var(--drop)"></i>상위권 밖으로 이탈</span>
+      <span><i style="background:var(--none)"></i>끝 구간에 자료 없음(상장폐지 등)</span>
+      <span>점선 = 순위 그대로</span>
+    </div>
+  </div>
+  <div class="panel right">
+    <h2 id="righttitle"></h2>
+    <div id="bars"></div>
+  </div>
+</div>
+
+<div class="lists">
+  <div class="panel"><h2 id="droptitle"></h2><table id="droptable"></table></div>
+  <div class="panel"><h2 id="entertitle"></h2><table id="entertable"></table></div>
+</div>
+
+<p class="note" id="note"></p>
+<div id="tip"></div>
+
+<script>
+const DATA = [{"c":"000100","n":"유한양행","s":"제약","rf":65,"rl":90,"cf":57213,"cl":64845},{"c":"000120","n":"CJ대한통운","s":"항공화물운송과물류","rf":117,"rl":230,"cf":27587,"cl":17109},{"c":"000150","n":"두산","s":"복합기업","rf":131,"rl":39,"cf":23784,"cl":194034},{"c":"000250","n":"삼천당제약","s":"제약","rf":129,"rl":121,"cf":24116,"cl":41366},{"c":"000270","n":"기아","s":"자동차","rf":6,"rl":12,"cf":453224,"cl":520303},{"c":"000500","n":"가온전선","s":"전기장비","rf":668,"rl":106,"cf":2890,"cl":51311},{"c":"000660","n":"SK하이닉스","s":"반도체와반도체장비","rf":2,"rl":2,"cf":1309421,"cl":11736090},{"c":"000720","n":"현대건설","s":"건설","rf":101,"rl":59,"cf":37154,"cl":129318},{"c":"000810","n":"삼성화재","s":"손해보험","rf":23,"rl":24,"cf":141011,"cl":287686},{"c":"000880","n":"한화","s":"복합기업","rf":150,"rl":93,"cf":20428,"cl":62201},{"c":"000990","n":"DB하이텍","s":"반도체와반도체장비","rf":155,"rl":122,"cf":18774,"cl":40790},{"c":"001040","n":"CJ","s":"복합기업","rf":104,"rl":130,"cf":35540,"cl":38750},{"c":"001440","n":"대한전선","s":"전기장비","rf":134,"rl":97,"cf":23439,"cl":55892},{"c":"001450","n":"현대해상","s":"손해보험","rf":118,"rl":123,"cf":27218,"cl":40388},{"c":"001570","n":"금양","s":"화학","rf":63,"rl":407,"cf":58114,"cl":6333},{"c":"002380","n":"KCC","s":"건축자재","rf":144,"rl":125,"cf":21790,"cl":39622},{"c":"002790","n":"아모레퍼시픽홀딩스","s":"화장품","rf":128,"rl":215,"cf":24191,"cl":20271},{"c":"003230","n":"삼양식품","s":"식품","rf":152,"rl":68,"cf":19206,"cl":102867},{"c":"003410","n":"쌍용C&amp;E","s":"건축자재","rf":106,"rl":null,"cf":34922,"cl":null},{"c":"003490","n":"대한항공","s":"항공사","rf":56,"rl":70,"cf":76522,"cl":98978},{"c":"003550","n":"LG","s":"복합기업","rf":28,"rl":46,"cf":124787,"cl":171021},{"c":"003670","n":"포스코퓨처엠","s":"화학","rf":18,"rl":54,"cf":213314,"cl":150186},{"c":"004020","n":"현대제철","s":"철강","rf":89,"rl":128,"cf":42399,"cl":38996},{"c":"004170","n":"신세계","s":"백화점과일반상점","rf":176,"rl":127,"cf":16136,"cl":39183},{"c":"004370","n":"농심","s":"식품","rf":136,"rl":176,"cf":23256,"cl":25953},{"c":"004990","n":"롯데지주","s":"복합기업","rf":116,"rl":192,"cf":27754,"cl":23555},{"c":"005070","n":"코스모신소재","s":"화학","rf":75,"rl":273,"cf":48694,"cl":13132},{"c":"005290","n":"동진쎄미켐","s":"반도체와반도체장비","rf":139,"rl":206,"cf":22956,"cl":21546},{"c":"005380","n":"현대차","s":"자동차","rf":5,"rl":5,"cf":504301,"cl":844063},{"c":"005490","n":"POSCO홀딩스","s":"철강","rf":8,"rl":30,"cf":335283,"cl":260744},{"c":"005830","n":"DB손해보험","s":"손해보험","rf":59,"rl":62,"cf":66665,"cl":116005},{"c":"005930","n":"삼성전자","s":"반도체와반도체장비","rf":1,"rl":1,"cf":4790153,"cl":15030782},{"c":"005940","n":"NH투자증권","s":"증권","rf":98,"rl":69,"cf":38392,"cl":100572},{"c":"006260","n":"LS","s":"전기장비","rf":97,"rl":71,"cf":38806,"cl":98467},{"c":"006400","n":"삼성SDI","s":"전기제품","rf":10,"rl":18,"cf":285166,"cl":409294},{"c":"006800","n":"미래에셋증권","s":"증권","rf":82,"rl":38,"cf":45414,"cl":197596},{"c":"007070","n":"GS리테일","s":"백화점과일반상점","rf":149,"rl":200,"cf":20498,"cl":22509},{"c":"007660","n":"이수페타시스","s":"반도체와반도체장비","rf":122,"rl":84,"cf":24788,"cl":74030},{"c":"008770","n":"호텔신라","s":"백화점과일반상점","rf":140,"rl":231,"cf":22886,"cl":17006},{"c":"008930","n":"한미사이언스","s":"제약","rf":127,"rl":148,"cf":24223,"cl":31056},{"c":"009150","n":"삼성전기","s":"전자장비와기기","rf":34,"rl":4,"cf":112836,"cl":1032267},{"c":"009420","n":"한올바이오파마","s":"제약","rf":164,"rl":150,"cf":17690,"cl":30783},{"c":"009540","n":"HD한국조선해양","s":"조선","rf":50,"rl":29,"cf":85837,"cl":261790},{"c":"009830","n":"한화솔루션","s":"에너지장비및서비스","rf":84,"rl":85,"cf":44039,"cl":73449},{"c":"010060","n":"OCI홀딩스","s":"화학","rf":161,"rl":107,"cf":18165,"cl":50629},{"c":"010120","n":"LS ELECTRIC","s":"전기장비","rf":87,"rl":23,"cf":42573,"cl":305895},{"c":"010130","n":"고려아연","s":"비철금속","rf":44,"rl":28,"cf":97607,"cl":262133},{"c":"010140","n":"삼성중공업","s":"조선","rf":55,"rl":41,"cf":80137,"cl":186996},{"c":"010620","n":"HD현대미포","s":"조선","rf":119,"rl":null,"cf":26462,"cl":null},{"c":"010950","n":"S-Oil","s":"석유와가스","rf":49,"rl":50,"cf":87905,"cl":161607},{"c":"011070","n":"LG이노텍","s":"전자장비와기기","rf":78,"rl":56,"cf":46986,"cl":140488},{"c":"011170","n":"롯데케미칼","s":"화학","rf":79,"rl":186,"cf":46142,"cl":24498},{"c":"011200","n":"HMM","s":"해운사","rf":41,"rl":36,"cf":105719,"cl":203716},{"c":"011780","n":"금호석유화학","s":"화학","rf":105,"rl":144,"cf":35322,"cl":31522},{"c":"011790","n":"SKC","s":"화학","rf":81,"rl":117,"cf":45470,"cl":42940},{"c":"012330","n":"현대모비스","s":"자동차부품","rf":15,"rl":17,"cf":225685,"cl":443981},{"c":"012450","n":"한화에어로스페이스","s":"우주항공과국방","rf":35,"rl":11,"cf":112677,"cl":578103},{"c":"0126Z0","n":"삼성에피스홀딩스","s":"제약","rf":null,"rl":72,"cf":null,"cl":97405},{"c":"012750","n":"에스원","s":"상업서비스와공급품","rf":138,"rl":155,"cf":23014,"cl":29873},{"c":"014680","n":"한솔케미칼","s":"화학","rf":142,"rl":196,"cf":21910,"cl":22988},{"c":"015760","n":"한국전력","s":"전기유틸리티","rf":26,"rl":32,"cf":135734,"cl":213614},{"c":"016360","n":"삼성증권","s":"증권","rf":108,"rl":80,"cf":33664,"cl":80544},{"c":"017670","n":"SK텔레콤","s":"무선통신서비스","rf":36,"rl":35,"cf":110144,"cl":204641},{"c":"018260","n":"삼성에스디에스","s":"IT서비스","rf":32,"rl":44,"cf":118365,"cl":180542},{"c":"018880","n":"한온시스템","s":"자동차부품","rf":114,"rl":133,"cf":29052,"cl":37035},{"c":"020150","n":"롯데에너지머티리얼즈","s":"전자장비와기기","rf":147,"rl":229,"cf":20954,"cl":17567},{"c":"021240","n":"코웨이","s":"가정용기기와용품","rf":91,"rl":88,"cf":41202,"cl":68687},{"c":"022100","n":"포스코DX","s":"IT서비스","rf":61,"rl":141,"cf":64763,"cl":31892},{"c":"024110","n":"기업은행","s":"은행","rf":39,"rl":49,"cf":107046,"cl":162575},{"c":"028050","n":"삼성E&A","s":"건설","rf":71,"rl":74,"cf":50494,"cl":93801},{"c":"028260","n":"삼성물산","s":"복합기업","rf":13,"rl":10,"cf":274017,"cl":592439},{"c":"028300","n":"HLB","s":"건강관리장비와용품","rf":25,"rl":104,"cf":135835,"cl":51728},{"c":"028670","n":"팬오션","s":"해운사","rf":143,"rl":146,"cf":21847,"cl":31187},{"c":"029780","n":"삼성카드","s":"카드","rf":86,"rl":99,"cf":42914,"cl":54416},{"c":"030000","n":"제일기획","s":"광고","rf":145,"rl":202,"cf":21681,"cl":21872},{"c":"030200","n":"KT","s":"다각화된통신서비스","rf":47,"rl":58,"cf":90207,"cl":134050},{"c":"032640","n":"LG유플러스","s":"무선통신서비스","rf":88,"rl":92,"cf":42485,"cl":63437},{"c":"032830","n":"삼성생명","s":"생명보험","rf":19,"rl":9,"cf":172011,"cl":594722},{"c":"033780","n":"KT&G","s":"담배","rf":33,"rl":42,"cf":117355,"cl":183646},{"c":"034020","n":"두산에너빌리티","s":"기계","rf":43,"rl":13,"cf":101554,"cl":510880},{"c":"034220","n":"LG디스플레이","s":"디스플레이패널","rf":70,"rl":109,"cf":51105,"cl":48465},{"c":"034730","n":"SK","s":"석유와가스","rf":29,"rl":19,"cf":121063,"cl":400614},{"c":"035250","n":"강원랜드","s":"호텔,레스토랑,레저","rf":112,"rl":147,"cf":32441,"cl":31092},{"c":"035420","n":"NAVER","s":"양방향미디어와서비스","rf":9,"rl":21,"cf":300220,"cl":338559},{"c":"035720","n":"카카오","s":"양방향미디어와서비스","rf":17,"rl":47,"cf":216351,"cl":167768},{"c":"035900","n":"JYP Ent.","s":"방송과엔터테인먼트","rf":133,"rl":255,"cf":23440,"cl":14780},{"c":"036460","n":"한국가스공사","s":"가스유틸리티","rf":126,"rl":137,"cf":24253,"cl":33650},{"c":"036570","n":"NC","s":"게임엔터테인먼트","rf":96,"rl":108,"cf":38958,"cl":50192},{"c":"036930","n":"주성엔지니어링","s":"반도체와반도체장비","rf":170,"rl":81,"cf":16509,"cl":78365},{"c":"039030","n":"이오테크닉스","s":"반도체와반도체장비","rf":113,"rl":110,"cf":29582,"cl":48059},{"c":"039490","n":"키움증권","s":"증권","rf":111,"rl":83,"cf":33059,"cl":74338},{"c":"042660","n":"한화오션","s":"조선","rf":45,"rl":26,"cf":92298,"cl":272846},{"c":"042700","n":"한미반도체","s":"반도체와반도체장비","rf":27,"rl":34,"cf":132464,"cl":206746},{"c":"047040","n":"대우건설","s":"건설","rf":183,"rl":87,"cf":15398,"cl":71981},{"c":"047050","n":"포스코인터내셔널","s":"무역회사와판매업체","rf":52,"rl":73,"cf":81817,"cl":94585},{"c":"047810","n":"한국항공우주","s":"우주항공과국방","rf":73,"rl":57,"cf":49130,"cl":134886},{"c":"051900","n":"LG생활건강","s":"화장품","rf":62,"rl":113,"cf":59166,"cl":46600},{"c":"051910","n":"LG화학","s":"화학","rf":12,"rl":40,"cf":274869,"cl":191870},{"c":"052690","n":"한전기술","s":"전기유틸리티","rf":135,"rl":124,"cf":23316,"cl":39844},{"c":"055550","n":"신한지주","s":"은행","rf":16,"rl":15,"cf":222975,"cl":501467},{"c":"058470","n":"리노공업","s":"반도체와반도체장비","rf":94,"rl":103,"cf":39503,"cl":51763},{"c":"062040","n":"산일전기","s":"전기장비","rf":null,"rl":98,"cf":null,"cl":55448},{"c":"064350","n":"현대로템","s":"우주항공과국방","rf":85,"rl":53,"cf":43171,"cl":152182},{"c":"064400","n":"LG씨엔에스","s":"IT서비스","rf":null,"rl":86,"cf":null,"cl":72510},{"c":"065350","n":"신성델타테크","s":"가정용기기와용품","rf":132,"rl":330,"cf":23588,"cl":8517},{"c":"066570","n":"LG전자","s":"전자제품","rf":22,"rl":22,"cf":152782,"cl":326095},{"c":"066970","n":"엘앤에프","s":"전기제품","rf":64,"rl":115,"cf":57889,"cl":45672},{"c":"068270","n":"셀트리온","s":"제약","rf":7,"rl":16,"cf":391432,"cl":454735},{"c":"068760","n":"셀트리온제약","s":"제약","rf":99,"rl":220,"cf":37425,"cl":19085},{"c":"071050","n":"한국금융지주","s":"증권","rf":103,"rl":64,"cf":36222,"cl":107426},{"c":"078930","n":"GS","s":"석유와가스","rf":90,"rl":65,"cf":42379,"cl":106458},{"c":"079550","n":"LIG디펜스앤에어로스페이스","s":"우주항공과국방","rf":102,"rl":48,"cf":36397,"cl":165132},{"c":"081660","n":"미스토홀딩스","s":"섬유,의류,신발,호화품","rf":130,"rl":198,"cf":23788,"cl":22702},{"c":"082740","n":"한화엔진","s":"조선","rf":271,"rl":129,"cf":9231,"cl":38784},{"c":"086280","n":"현대글로비스","s":"항공화물운송과물류","rf":60,"rl":51,"cf":66112,"cl":153356},{"c":"086520","n":"에코프로","s":"화학","rf":24,"rl":60,"cf":139074,"cl":120155},{"c":"086790","n":"하나금융지주","s":"은행","rf":20,"rl":20,"cf":166161,"cl":361109},{"c":"087010","n":"펩트론","s":"생물공학","rf":419,"rl":118,"cf":5391,"cl":42749},{"c":"088350","n":"한화생명","s":"생명보험","rf":125,"rl":114,"cf":24265,"cl":46197},{"c":"088980","n":"맥쿼리인프라","s":"(업종 없음)","rf":67,"rl":112,"cf":54770,"cl":46906},{"c":"090430","n":"아모레퍼시픽","s":"화장품","rf":51,"rl":79,"cf":81843,"cl":81589},{"c":"095340","n":"ISC","s":"반도체와반도체장비","rf":163,"rl":136,"cf":17857,"cl":33735},{"c":"096770","n":"SK이노베이션","s":"석유와가스","rf":40,"rl":33,"cf":106381,"cl":209422},{"c":"097950","n":"CJ제일제당","s":"식품","rf":72,"rl":163,"cf":49186,"cl":28376},{"c":"103590","n":"일진전기","s":"전기장비","rf":258,"rl":138,"cf":9770,"cl":32726},{"c":"105560","n":"KB금융","s":"은행","rf":11,"rl":8,"cf":277858,"cl":596815},{"c":"108490","n":"로보티즈","s":"기계","rf":650,"rl":131,"cf":3039,"cl":37337},{"c":"111770","n":"영원무역","s":"섬유,의류,신발,호화품","rf":168,"rl":135,"cf":16844,"cl":35768},{"c":"112610","n":"씨에스윈드","s":"에너지장비및서비스","rf":141,"rl":219,"cf":22539,"cl":19676},{"c":"128940","n":"한미약품","s":"제약","rf":93,"rl":96,"cf":40038,"cl":56580},{"c":"138040","n":"메리츠금융지주","s":"증권","rf":21,"rl":37,"cf":155337,"cl":201310},{"c":"141080","n":"리가켐바이오","s":"제약","rf":148,"rl":126,"cf":20833,"cl":39235},{"c":"145020","n":"휴젤","s":"생물공학","rf":121,"rl":139,"cf":24801,"cl":32183},{"c":"161390","n":"한국타이어앤테크놀로지","s":"자동차부품","rf":57,"rl":77,"cf":71928,"cl":84520},{"c":"161890","n":"한국콜마","s":"화장품","rf":229,"rl":140,"cf":11644,"cl":32105},{"c":"175330","n":"JB금융지주","s":"은행","rf":123,"rl":102,"cf":24502,"cl":52567},{"c":"180640","n":"한진칼","s":"항공사","rf":95,"rl":78,"cf":39490,"cl":82048},{"c":"196170","n":"알테오젠","s":"생물공학","rf":46,"rl":43,"cf":91194,"cl":182964},{"c":"207940","n":"삼성바이오로직스","s":"제약","rf":4,"rl":7,"cf":565478,"cl":718274},{"c":"214150","n":"클래시스","s":"건강관리장비와용품","rf":124,"rl":188,"cf":24352,"cl":24096},{"c":"214370","n":"케어젠","s":"건강관리업체및서비스","rf":237,"rl":149,"cf":11258,"cl":30975},{"c":"214450","n":"파마리서치","s":"건강관리장비와용품","rf":212,"rl":119,"cf":12731,"cl":42735},{"c":"222800","n":"심텍","s":"전자장비와기기","rf":261,"rl":120,"cf":9531,"cl":42730},{"c":"240810","n":"원익IPS","s":"반도체와반도체장비","rf":159,"rl":101,"cf":18196,"cl":53384},{"c":"241560","n":"두산밥캣","s":"기계","rf":68,"rl":95,"cf":52816,"cl":60044},{"c":"247540","n":"에코프로비엠","s":"전기제품","rf":14,"rl":63,"cf":227103,"cl":110412},{"c":"251270","n":"넷마블","s":"게임엔터테인먼트","rf":74,"rl":143,"cf":49015,"cl":31659},{"c":"259960","n":"크래프톤","s":"게임엔터테인먼트","rf":31,"rl":66,"cf":118795,"cl":105614},{"c":"267250","n":"HD현대","s":"조선","rf":69,"rl":45,"cf":52598,"cl":175681},{"c":"267260","n":"HD현대일렉트릭","s":"전기장비","rf":53,"rl":25,"cf":81407,"cl":275184},{"c":"267270","n":"HD건설기계","s":"기계","rf":247,"rl":91,"cf":10642,"cl":64398},{"c":"271560","n":"오리온","s":"식품","rf":100,"rl":105,"cf":37194,"cl":51492},{"c":"272210","n":"한화시스템","s":"우주항공과국방","rf":109,"rl":55,"cf":33372,"cl":140632},{"c":"277810","n":"레인보우로보틱스","s":"기계","rf":110,"rl":76,"cf":33277,"cl":91116},{"c":"278470","n":"에이피알","s":"화장품","rf":157,"rl":52,"cf":18482,"cl":152888},{"c":"282330","n":"BGF리테일","s":"백화점과일반상점","rf":146,"rl":182,"cf":21294,"cl":25162},{"c":"298040","n":"효성중공업","s":"전기장비","rf":115,"rl":27,"cf":28265,"cl":269535},{"c":"298380","n":"에이비엘바이오","s":"생물공학","rf":233,"rl":116,"cf":11416,"cl":44860},{"c":"302440","n":"SK바이오사이언스","s":"제약","rf":83,"rl":157,"cf":45182,"cl":29353},{"c":"307950","n":"현대오토에버","s":"IT서비스","rf":92,"rl":61,"cf":40511,"cl":119562},{"c":"310210","n":"보로노이","s":"제약","rf":418,"rl":145,"cf":5409,"cl":31290},{"c":"316140","n":"우리금융지주","s":"은행","rf":42,"rl":31,"cf":103358,"cl":243247},{"c":"319660","n":"피에스케이","s":"반도체와반도체장비","rf":276,"rl":132,"cf":8950,"cl":37287},{"c":"323410","n":"카카오뱅크","s":"은행","rf":30,"rl":67,"cf":119433,"cl":104024},{"c":"326030","n":"SK바이오팜","s":"제약","rf":58,"rl":89,"cf":67334,"cl":68140},{"c":"329180","n":"HD현대중공업","s":"조선","rf":37,"rl":14,"cf":109182,"cl":503184},{"c":"348370","n":"엔켐","s":"전기제품","rf":66,"rl":486,"cf":55133,"cl":4823},{"c":"352820","n":"하이브","s":"방송과엔터테인먼트","rf":48,"rl":82,"cf":89927,"cl":76459},{"c":"353200","n":"대덕전자","s":"전자장비와기기","rf":221,"rl":100,"cf":11932,"cl":54307},{"c":"357780","n":"솔브레인","s":"반도체와반도체장비","rf":137,"rl":180,"cf":23063,"cl":25391},{"c":"361610","n":"SK아이이테크놀로지","s":"전기제품","rf":80,"rl":277,"cf":45780,"cl":12820},{"c":"373220","n":"LG에너지솔루션","s":"전기제품","rf":3,"rl":6,"cf":881010,"cl":841874},{"c":"377300","n":"카카오페이","s":"IT서비스","rf":77,"rl":94,"cf":47116,"cl":60328},{"c":"383220","n":"F&F","s":"섬유,의류,신발,호화품","rf":120,"rl":183,"cf":25421,"cl":25145},{"c":"402340","n":"SK스퀘어","s":"반도체와반도체장비","rf":38,"rl":3,"cf":107789,"cl":1386221},{"c":"403870","n":"HPSP","s":"반도체와반도체장비","rf":107,"rl":134,"cf":34687,"cl":36278},{"c":"440110","n":"파두","s":"반도체와반도체장비","rf":260,"rl":142,"cf":9603,"cl":31713},{"c":"443060","n":"HD현대마린솔루션","s":"조선","rf":null,"rl":75,"cf":null,"cl":91718},{"c":"450080","n":"에코프로머티","s":"전기제품","rf":54,"rl":171,"cf":80809,"cl":26561},{"c":"454910","n":"두산로보틱스","s":"기계","rf":76,"rl":111,"cf":48006,"cl":47137}];
+const META = {"first": "2024-03-27 ~ 2024-04-30", "last": "2026-08-06 ~ 2026-09-02", "first_short": "2024-03", "last_short": "2026-09", "n_first": 2475, "n_last": 2603};
+
+// ---------- 계산: 상위 N 기준으로 유지·이탈·신규를 가른다 ----------
+function compute(N) {
+  const startTop = DATA.filter(d => d.rf !== null && d.rf <= N);
+  const stay = startTop.filter(d => d.rl !== null && d.rl <= N);
+  const drop = startTop.filter(d => d.rl === null || d.rl > N);
+  const enter = DATA.filter(d => d.rl !== null && d.rl <= N && (d.rf === null || d.rf > N));
+  enter.sort((a, b) => a.rl - b.rl);
+  drop.sort((a, b) => a.rf - b.rf);
+  return { startTop, stay, drop, enter };
+}
+function fmtCap(v) {
+  if (v === null || v === undefined) return "자료 없음";
+  if (v >= 10000) return (v / 10000).toLocaleString("ko-KR", { maximumFractionDigits: 1 }) + "조원";
+  return v.toLocaleString("ko-KR") + "억원";
+}
+function rankText(r, tag) { return r === null ? tag : r + "위"; }
+
+// ---------- 화면 ----------
+const $ = id => document.getElementById(id);
+const tip = $("tip");
+const NS = "http://www.w3.org/2000/svg";
+function el(name, attrs, parent) {
+  const e = document.createElementNS(NS, name);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function showTip(html, ev) {
+  tip.innerHTML = html; tip.style.display = "block";
+  const pad = 14, w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = ev.clientX + pad, y = ev.clientY + pad;
+  if (x + w > window.innerWidth - 4) x = ev.clientX - w - pad;
+  if (y + h > window.innerHeight - 4) y = ev.clientY - h - pad;
+  tip.style.left = Math.max(4, x) + "px"; tip.style.top = Math.max(4, y) + "px";
+}
+function hideTip() { tip.style.display = "none"; }
+function dotTip(d) {
+  const mv = (d.rf !== null && d.rl !== null) ? (d.rf - d.rl) : null;
+  const mvText = mv === null ? "" : (mv > 0 ? ` (▲${mv}계단)` : mv < 0 ? ` (▼${-mv}계단)` : " (변화 없음)");
+  return `<b>${d.n}</b> <span class="m">${d.c}</span><br>` +
+    `<span class="m">업종</span> ${d.s}<br>` +
+    `<span class="m">${META.first_short}</span> ${rankText(d.rf, "자료 없음")} · ${fmtCap(d.cf)}<br>` +
+    `<span class="m">${META.last_short}</span> ${rankText(d.rl, "자료 없음(상장폐지 등)")} · ${fmtCap(d.cl)}${mvText}`;
+}
+
+function drawScatter(N, res, hiSector) {
+  const svg = $("scatter"); svg.innerHTML = "";
+  const W = 640, H = 520, L = 62, R = 18, T = 20, B = 52;
+  const ycap = Math.max(60, Math.ceil(N * 2.5 / 10) * 10);
+  const ymax = ycap * 1.14;
+  const sx = r => L + (r - 0.5) / N * (W - L - R);
+  const sy = r => H - B - (r / ymax) * (H - T - B);
+  const g = el("g", { class: "axis" }, svg);
+
+  // 격자·눈금
+  const xstep = N <= 20 ? 5 : N <= 50 ? 10 : 20;
+  for (let v = 0; v <= N; v += xstep) {
+    const x = sx(Math.max(v, 0.5));
+    el("line", { x1: x, x2: x, y1: T, y2: H - B, "stroke-dasharray": "2 4" }, g);
+    const t = el("text", { x: x, y: H - B + 16, "text-anchor": "middle" }, g); t.textContent = v === 0 ? 1 : v;
+  }
+  const ystep = ycap <= 80 ? 10 : ycap <= 160 ? 20 : 50;
+  for (let v = 0; v <= ycap; v += ystep) {
+    const y = sy(Math.max(v, 1));
+    el("line", { x1: L, x2: W - R, y1: y, y2: y, "stroke-dasharray": "2 4" }, g);
+    const t = el("text", { x: L - 8, y: y + 4, "text-anchor": "end" }, g); t.textContent = v === 0 ? 1 : v;
+  }
+  const noneY = sy(ycap * 1.08);
+  const tn = el("text", { x: L - 8, y: noneY + 4, "text-anchor": "end" }, g); tn.textContent = "없음";
+
+  // 기준선: 순위 그대로, 상위 N 경계
+  el("line", { x1: sx(0.5), y1: sy(0.5), x2: sx(N + 0.5), y2: sy(N + 0.5), stroke: "var(--muted)", "stroke-width": 1.2, "stroke-dasharray": "5 4" }, svg);
+  el("line", { x1: L, x2: W - R, y1: sy(N + 0.5), y2: sy(N + 0.5), stroke: "var(--muted)", "stroke-width": 1, opacity: .6 }, svg);
+  const lab = el("text", { x: W - R - 4, y: sy(N + 0.5) - 5, "text-anchor": "end", fill: "var(--muted)", "font-size": 11 }, svg);
+  lab.textContent = `상위 ${N}위 경계`;
+
+  // 축 이름
+  const xl = el("text", { x: (L + W - R) / 2, y: H - 10, "text-anchor": "middle", fill: "var(--fg)", "font-size": 12 }, svg);
+  xl.textContent = `${META.first_short} 기준 순위 (처음)`;
+  const yl = el("text", { x: 14, y: (T + H - B) / 2, "text-anchor": "middle", fill: "var(--fg)", "font-size": 12, transform: `rotate(-90 14 ${(T + H - B) / 2})` }, svg);
+  yl.textContent = `${META.last_short} 기준 순위 (끝) · 위로 갈수록 순위 하락`;
+
+  // 점
+  const sorted = res.startTop.slice().sort((a, b) => (hiSector && a.s === hiSector) - (hiSector && b.s === hiSector));
+  sorted.forEach(d => {
+    const none = d.rl === null;
+    const clipped = !none && d.rl > ycap;
+    const yv = none ? ycap * 1.08 : (clipped ? ycap : d.rl);
+    const color = none ? "var(--none)" : (d.rl <= N ? "var(--stay)" : "var(--drop)");
+    const isHi = hiSector && d.s === hiSector;
+    const dim = hiSector && !isHi;
+    const c = el("circle", {
+      cx: sx(d.rf), cy: sy(yv), r: isHi ? 8 : 5.5, fill: color, opacity: dim ? 0.22 : 0.95,
+      stroke: isHi ? "var(--hi)" : "var(--bg)", "stroke-width": isHi ? 3 : 1, style: "cursor:pointer"
+    }, svg);
+    if (clipped) c.setAttribute("fill-opacity", 0.55);
+    c.addEventListener("mousemove", ev => showTip(dotTip(d), ev));
+    c.addEventListener("mouseleave", hideTip);
+  });
+}
+
+function drawBars(N, res, hiSector) {
+  const box = $("bars"); box.innerHTML = "";
+  const by = {};
+  res.enter.forEach(d => { (by[d.s] = by[d.s] || []).push(d); });
+  const rows = Object.entries(by).sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0], "ko"));
+  if (!rows.length) { box.textContent = "새로 들어온 종목이 없습니다."; return; }
+  const max = rows[0][1].length;
+  rows.forEach(([s, arr]) => {
+    const row = document.createElement("div");
+    row.className = "bar" + (hiSector && s !== hiSector ? " dim" : "");
+    row.innerHTML = `<span class="name" title="${s}">${s}</span><span class="fill" style="width:${Math.max(6, arr.length / max * 150)}px"></span><span class="cnt">${arr.length}개</span>`;
+    const html = `<b>${s}</b> · 새로 들어온 ${arr.length}개<br>` + arr.map(d =>
+      `${d.n} <span class="m">(${rankText(d.rf, "시작 때 자료 없음")} → ${d.rl}위)</span>`).join("<br>");
+    row.addEventListener("mousemove", ev => showTip(html, ev));
+    row.addEventListener("mouseleave", hideTip);
+    box.appendChild(row);
+  });
+}
+
+function fillTable(id, header, rows) {
+  const t = $(id);
+  t.innerHTML = `<tr>${header.map(h => `<th>${h}</th>`).join("")}</tr>` +
+    rows.map(r => `<tr>${r.map((v, i) => `<td class="${i >= 2 ? "num" : ""}">${v}</td>`).join("")}</tr>`).join("");
+}
+
+function render() {
+  const N = +$("topn").value, hi = $("sector").value;
+  const res = compute(N);
+  $("summary").innerHTML = `처음 상위 ${N} 중 <b>${res.stay.length}개</b>는 지금도 상위 ${N}위 안, ` +
+    `<b>${res.drop.length}개</b>는 밀려남 · 새로 들어온 종목 <b>${res.enter.length}개</b>`;
+  $("lefttitle").textContent = `처음 상위 ${N} 종목은 지금 몇 위인가 (점 하나 = 종목 하나, 점에 마우스를 올려 보세요)`;
+  $("righttitle").textContent = `새로 상위 ${N}에 들어온 종목의 업종 (막대에 마우스를 올려 보세요)`;
+  $("droptitle").textContent = `상위 ${N}에서 밀려난 종목 (${res.drop.length}개)`;
+  $("entertitle").textContent = `새로 상위 ${N}에 들어온 종목 (${res.enter.length}개)`;
+  drawScatter(N, res, hi); drawBars(N, res, hi);
+  fillTable("droptable", ["종목", "업종", "처음", "끝"],
+    res.drop.map(d => [d.n, d.s, d.rf + "위", d.rl === null ? "자료 없음" : d.rl + "위"]));
+  fillTable("entertable", ["종목", "업종", "처음", "끝"],
+    res.enter.map(d => [d.n, d.s, d.rf === null ? "자료 없음" : d.rf + "위", d.rl + "위"]));
+}
+
+function init() {
+  $("sub").textContent = `보통주(추정)만 비교 · 처음 = ${META.first} 20거래일 평균 시가총액 순위, 끝 = ${META.last} 20거래일 평균 시가총액 순위`;
+  $("note").textContent = `순위는 시가총액 20거래일 평균으로 매긴 것이며 ETF·ETN·우선주·스팩은 제외했습니다(이름으로 추정한 분류). ` +
+    `처음 구간 비교 대상 ${META.n_first.toLocaleString("ko-KR")}종목, 끝 구간 ${META.n_last.toLocaleString("ko-KR")}종목. ` +
+    `끝 구간에 자료가 없는 종목은 상장폐지·이름 변경·코드 변경 등일 수 있어 확인이 필요합니다.`;
+  const secs = Array.from(new Set(DATA.map(d => d.s))).sort((a, b) => a.localeCompare(b, "ko"));
+  secs.forEach(s => { const o = document.createElement("option"); o.value = s; o.textContent = s; $("sector").appendChild(o); });
+  $("topn").addEventListener("change", render); $("sector").addEventListener("change", render);
+  render();
+}
+if (typeof document !== "undefined" && document.getElementById("topn")) init();
+</script>
+</body>
+</html>
