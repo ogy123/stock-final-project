@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2차 최종 보고서 · 증권 업종 심층 분석 (오가영 · 202320876)</title>
+<style>
+  :root {
+    --bg: #f1f5f9;
+    --paper: #ffffff;
+    --fg: #0f172a;
+    --muted: #475569;
+    --accent: #0284c7;
+    --accent-soft: #e0f2fe;
+    --border: #cbd5e1;
+    --grid: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+    line-height: 1.72;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .topbar .left { font-weight: 800; font-size: 14px; color: var(--accent); }
+  .topbar .btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .btn {
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--fg);
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .paper {
+    max-width: 920px;
+    margin: 28px auto 64px;
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 46px 52px;
+    box-shadow: 0 6px 24px rgba(15,23,42,0.06);
+  }
+  .doc-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: #0369a1;
+    margin-bottom: 10px;
+  }
+  h1 { margin: 0 0 10px; font-size: 26px; line-height: 1.3; letter-spacing: -0.02em; }
+  .meta-box {
+    background: #f8fafc;
+    border: 1px solid var(--grid);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 13.5px;
+    color: var(--muted);
+    margin: 16px 0 28px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 6px 16px;
+  }
+  .meta-box b { color: var(--fg); }
+  h2 {
+    font-size: 19px;
+    font-weight: 800;
+    margin: 34px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--accent);
+    color: var(--fg);
+  }
+  h3 { font-size: 15.5px; font-weight: 800; margin: 24px 0 8px; color: #0c4a6e; }
+  p { margin: 0 0 12px; font-size: 14.5px; }
+  ul, ol { margin: 0 0 14px; padding-left: 22px; font-size: 14.2px; }
+  li { margin-bottom: 5px; }
+  .callout {
+    background: #f0f9ff;
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+    padding: 12px 15px;
+    margin: 12px 0 16px;
+    font-size: 14px;
+  }
+  .table-wrap { overflow-x: auto; margin: 12px 0 18px; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.8px; }
+  th, td { padding: 7px 8px; border-bottom: 1px solid var(--grid); text-align: left; }
+  th { background: #f8fafc; color: var(--muted); font-weight: 700; white-space: nowrap; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.hi-row { background: rgba(245, 158, 11, 0.12); }
+  tr.out-row { background: rgba(220, 38, 38, 0.07); }
+  .code-sm { font-family: ui-monospace, monospace; font-size: 11px; color: var(--muted); }
+  pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 14px 16px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+  @media (max-width: 720px) { .paper { padding: 26px 20px; margin: 12px; } }
+  @media print {
+    body { background: #fff; }
+    .topbar { display: none; }
+    .paper { box-shadow: none; border: none; margin: 0; padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="left">📑 금융통계 2차 최종 보고서 · 오가영 (202320876)</div>
+  <div class="btns">
+    <a class="btn" href="../index.html">🏠 프로젝트 대문</a>
+    <a class="btn" href="https://github.com/ogy123/stock-final-project" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:5px;"><svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> GitHub</a>
+    <a class="btn" href="report_1st.html">📑 1차 보고서</a>
+    <a class="btn" href="presentation_2nd.html">📊 2차 발표자료</a>
+    <a class="btn" href="https://github.com/ogy123/stock-final-project/blob/main/final_report_2nd.md" target="_blank" rel="noopener">📄 2차 마크다운(.md)</a>
+    <button class="btn primary" onclick="window.print()">🖨️ PDF로 인쇄/저장</button>
+  </div>
+</div>
+
+<article class="paper">
+  <span class="doc-badge">2026 금융통계 최종 프로젝트 정식 보고서</span>
+  <h1>국내 증권 업종 종목별 재무·주가 심층 분석</h1>
+
+  <div class="meta-box">
+    <div><b>작성자:</b> 오가영 (202320876)</div>
+    <div><b>분석 표본:</b> 순수 증권 보통주 20종목</div>
+    <div><b>분석 기간:</b> 2024.04.15 ~ 2026.12.02 (621거래일)</div>
+    <div><b>공시 검증:</b> KRX KIND 분기보고서 최초 공시 118건</div>
+  </div>
+
+  <h2>1. 서론 및 전체 시장(71개 업종) 내 증권 업종의 위치</h2>
+  <p>1차 전체 시장(71개 업종) 분석 결과, <b>증권 업종</b>은 지난 2년 반 동안 밸류업 프로그램과 증시 거래대금 회복에 힘입어 시가총액 가중 <b>6위(+215.3%)</b>, 동일 가중 <b>2위(+170.0%)</b>라는 최상위권 성과를 기록했다. 본 2차 보고서는 업종 평균의 이면에 가려진 <b>개별 증권사 20곳의 재무·주가 이질성</b>을 5대 핵심 질문으로 파고들고, 중간시험 증권업종 보고서(<code>midterm.md</code>)의 주장을 실제 데이터로 검증한다.</p>
+
+  <div class="table-wrap">
+    <table>
+      <tr><th>비교 항목 (1차 전체 시장 분석)</th><th class="num">증권 업종</th><th class="num">전체 시장 기준</th><th>시장 내 위치 및 핵심 특징</th></tr>
+      <tr class="hi-row"><td><b>2.5년 누적수익률 (시총 / 동일)</b></td><td class="num"><b>+215.3% / +170.0%</b></td><td class="num">71개 업종 최상위</td><td>시총가중 <b>6위</b> · 동일가중 <b>2위</b></td></tr>
+      <tr><td><b>실적발표 후 +10일 CAR 격차</b></td><td class="num"><b>+5.48%p</b></td><td class="num">+1.07%p</td><td>46개 업종 중 <b>2위</b> (실적 충격에 민감)</td></tr>
+      <tr><td><b>추정치 오차(MAPE) · 방향 쏠림</b></td><td class="num"><b>30.6% (상회 63.8%)</b></td><td class="num">34.5% (하회 56.0%)</td><td>시장과 반대로 <b>보수 편향(상회 우세)</b></td></tr>
+      <tr><td><b>부채비율 중앙값 · 급락일 변동성</b></td><td class="num"><b>864.4% / 2.46%</b></td><td class="num">67.3% / 2.77%</td><td>부채비율 3위이나 급락일 변동성은 시장 이하</td></tr>
+      <tr><td><b>저PBR(&lt;1) 비중 · 평균수익률</b></td><td class="num"><b>95.2% / +187.2%</b></td><td class="num">66.7% / +33.7%</td><td>극단적 저PBR 업종, 시장 저PBR 평균의 5.5배</td></tr>
+    </table>
+  </div>
+
+  <h2>2. 데이터 병합·정제 및 KRX KIND 실제 공시일 수집 과정</h2>
+  <ul>
+    <li><b>시계열 병합:</b> 교수님 아카이브(2024-04-15 ~ 2026-09-02, 583일, 11,647행)와 개인 GitHub Actions 자동 크롤링 CSV(2026-10-07 ~ 2026-12-02, 38일, 760행)를 <code>종목코드(6자리) + 날짜</code> 키로 병합해 총 <b>621거래일(12,407행)</b>을 구축했다.</li>
+    <li><b>표본 정제 및 라벨 정정:</b> 중복 재무제표 집계를 막기 위해 우선주 12개와 비증권 오분류 2개(삼양식품·다우기술)를 제외해 <b>순수 증권 보통주 20종목</b>을 확정했다. 또한 KRX 공식 코드 대조 과정에서 확인된 라벨 오매핑 2건(<code>001200</code> 유진투자증권, <code>003470</code> 유안타증권)을 정정했다.</li>
+    <li><b>KRX KIND 실제 공시일 보완:</b> 네이버 금융 <code>기업실적분석</code> 표 변경일의 후행 시차 한계를 해결하기 위해 KRX KIND에서 20개 전 종목의 분기보고서 공시 128건을 수집하고, 수정 공시 <code>[정정]</code> 10건을 제외한 <b>최초 공시 118건</b>을 추출했다. 이 중 <b>장 마감(15:30) 이후 공시가 89건(75.4%)</b>에 달해, 당일 기준(기준 A)과 익일 보정(기준 B)을 병행 분석했다.</li>
+  </ul>
+
+  <h2>3. 5대 재무제표 질문 실증 분석 결과</h2>
+
+  <h3>3.1 재무 질문 1 · 영업이익률이 높은 종목이 주가 수익률도 높았는가</h3>
+  <div class="callout"><b>핵심 결과:</b> 전체 20개에서는 저이익률 동전주 2개(상상인 +468.6%, SK +207.0%)의 급등으로 상관계수가 음수(r=-0.299)로 보이나, 이를 제외한 <b>일반 증권사 18개에서는 영업이익률이 높고 개선된 종목일수록 주가 수익률도 뚜렷하게 높았다(Pearson r=+0.391, Spearman ρ=+0.490)</b>.</div>
+  <p>초기 영업이익률 중앙값(12.14%)과 기간 변화(상승/하락)로 4그룹을 나누면, 기간 중 이익률이 실제로 개선된 '원래 낮음 + 이익률 상승' 그룹(한국금융지주·메리츠금융지주, 2개)이 <b>평균 +112.19%</b>로 가장 높았다.</p>
+  <div class="table-wrap">
+    <table>
+      <tr><th>순위</th><th>종목명 (코드)</th><th>구분</th><th class="num">초기 이익률</th><th class="num">최신 이익률</th><th class="num">변화(%p)</th><th class="num">평균 이익률</th><th class="num">누적수익률</th></tr>
+      <tr class="out-row"><td>1</td><td><b>상상인증권</b> <span class="code-sm">001290</span></td><td>특이(동전주)</td><td class="num">28.6%</td><td class="num">-5.0%</td><td class="num">-33.6%p</td><td class="num">1.42%</td><td class="num"><b>+468.57%</b></td></tr>
+<tr class="hi-row"><td>2</td><td><b>미래에셋증권</b> <span class="code-sm">006800</span></td><td>대형 6사</td><td class="num">11.3%</td><td class="num">6.5%</td><td class="num">-4.8%p</td><td class="num">6.02%</td><td class="num"><b>+227.65%</b></td></tr>
+<tr class="out-row"><td>3</td><td><b>SK증권</b> <span class="code-sm">001510</span></td><td>특이(동전주)</td><td class="num">4.8%</td><td class="num">0.6%</td><td class="num">-4.2%p</td><td class="num">-0.38%</td><td class="num"><b>+207.02%</b></td></tr>
+<tr class="hi-row"><td>4</td><td><b>한국금융지주</b> <span class="code-sm">071050</span></td><td>대형 6사</td><td class="num">11.5%</td><td class="num">12.1%</td><td class="num">+0.5%p</td><td class="num">7.28%</td><td class="num"><b>+148.18%</b></td></tr>
+<tr class="hi-row"><td>5</td><td><b>삼성증권</b> <span class="code-sm">016360</span></td><td>대형 6사</td><td class="num">13.3%</td><td class="num">9.2%</td><td class="num">-4.1%p</td><td class="num">8.29%</td><td class="num"><b>+121.64%</b></td></tr>
+<tr class=""><td>6</td><td><b>DB증권</b> <span class="code-sm">016610</span></td><td>중소형</td><td class="num">12.0%</td><td class="num">6.1%</td><td class="num">-6.0%p</td><td class="num">5.30%</td><td class="num"><b>+120.05%</b></td></tr>
+<tr class="hi-row"><td>7</td><td><b>NH투자증권</b> <span class="code-sm">005940</span></td><td>대형 6사</td><td class="num">12.3%</td><td class="num">10.4%</td><td class="num">-1.9%p</td><td class="num">8.65%</td><td class="num"><b>+119.87%</b></td></tr>
+<tr class=""><td>8</td><td><b>신영증권</b> <span class="code-sm">001720</span></td><td>중소형</td><td class="num">9.0%</td><td class="num">6.2%</td><td class="num">-2.8%p</td><td class="num">6.25%</td><td class="num"><b>+99.53%</b></td></tr>
+<tr class="hi-row"><td>9</td><td><b>키움증권</b> <span class="code-sm">039490</span></td><td>대형 6사</td><td class="num">20.6%</td><td class="num">8.7%</td><td class="num">-11.9%p</td><td class="num">10.46%</td><td class="num"><b>+88.00%</b></td></tr>
+<tr class=""><td>10</td><td><b>한양증권</b> <span class="code-sm">001750</span></td><td>중소형</td><td class="num">13.3%</td><td class="num">8.3%</td><td class="num">-5.0%p</td><td class="num">7.22%</td><td class="num"><b>+85.45%</b></td></tr>
+<tr class=""><td>11</td><td><b>부국증권</b> <span class="code-sm">001270</span></td><td>중소형</td><td class="num">13.7%</td><td class="num">5.9%</td><td class="num">-7.8%p</td><td class="num">7.79%</td><td class="num"><b>+85.43%</b></td></tr>
+<tr class="hi-row"><td>12</td><td><b>메리츠금융지주</b> <span class="code-sm">138040</span></td><td>대형 6사</td><td class="num">5.0%</td><td class="num">14.1%</td><td class="num">+9.1%p</td><td class="num">9.35%</td><td class="num"><b>+76.20%</b></td></tr>
+<tr class=""><td>13</td><td><b>교보증권</b> <span class="code-sm">030610</span></td><td>중소형</td><td class="num">8.2%</td><td class="num">4.2%</td><td class="num">-4.0%p</td><td class="num">3.85%</td><td class="num"><b>+62.31%</b></td></tr>
+<tr class=""><td>14</td><td><b>유안타증권</b> <span class="code-sm">003470</span></td><td>중소형</td><td class="num">13.9%</td><td class="num">2.9%</td><td class="num">-11.1%p</td><td class="num">5.31%</td><td class="num"><b>+54.29%</b></td></tr>
+<tr class=""><td>15</td><td><b>LS증권</b> <span class="code-sm">078020</span></td><td>중소형</td><td class="num">14.6%</td><td class="num">1.0%</td><td class="num">-13.7%p</td><td class="num">4.50%</td><td class="num"><b>+34.23%</b></td></tr>
+<tr class=""><td>16</td><td><b>다올투자증권</b> <span class="code-sm">030210</span></td><td>중소형</td><td class="num">19.4%</td><td class="num">2.0%</td><td class="num">-17.4%p</td><td class="num">3.57%</td><td class="num"><b>+22.76%</b></td></tr>
+<tr class=""><td>17</td><td><b>코리아에셋투자증권</b> <span class="code-sm">190650</span></td><td>중소형</td><td class="num">10.2%</td><td class="num">3.5%</td><td class="num">-6.7%p</td><td class="num">5.06%</td><td class="num"><b>+10.29%</b></td></tr>
+<tr class=""><td>18</td><td><b>한화투자증권</b> <span class="code-sm">003530</span></td><td>중소형</td><td class="num">10.9%</td><td class="num">4.8%</td><td class="num">-6.2%p</td><td class="num">3.82%</td><td class="num"><b>+4.32%</b></td></tr>
+<tr class=""><td>19</td><td><b>현대차증권</b> <span class="code-sm">001500</span></td><td>중소형</td><td class="num">18.3%</td><td class="num">4.0%</td><td class="num">-14.4%p</td><td class="num">7.83%</td><td class="num"><b>-14.39%</b></td></tr>
+<tr class=""><td>20</td><td><b>유진투자증권</b> <span class="code-sm">001200</span></td><td>중소형</td><td class="num">8.5%</td><td class="num">5.0%</td><td class="num">-3.6%p</td><td class="num">3.94%</td><td class="num"><b>-18.26%</b></td></tr>
+    </table>
+  </div>
+
+  <h3>3.2 재무 질문 2 · 실적 발표 뒤 주가는 며칠 만에 반응을 끝내는가</h3>
+  <div class="callout"><b>핵심 결과:</b> KRX KIND 실제 분기보고서 공시일(118건) 기준 공시 직후(0~+2일) 일간 |수익률| <b>중앙값이 평소 대비 1.64~1.79배 급증</b>했고, 장후 공시(75.4%)를 익일 보정한 <b>기준 B에서는 t=0 평균 CAR이 +0.354%로 즉각 반응</b>했다. 표 변경일 기준 추정치 비교(56건)에서는 상회(41건)는 횡보(+0.06%), 하회(15건)는 +10일까지 <b>-3.69% 하향 드리프트</b>가 이어졌다.</div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>분석 기준</th><th class="num">이벤트 수</th><th class="num">직후(0~+2일) |수익률| 평균</th><th class="num">직후(0~+2일) |수익률| 중앙값</th><th class="num">t=0 CAR</th><th class="num">+5일 CAR</th><th class="num">+10일 CAR</th></tr>
+      <tr><td>네이버 표 반영일 (시차 존재)</td><td class="num">181건</td><td class="num">1.896% (평소 2.054%)</td><td class="num">1.282% (평소 1.188%)</td><td class="num">+0.180%</td><td class="num">-0.160%</td><td class="num">+0.110%</td></tr>
+      <tr class="hi-row"><td><b>KRX 실제 공시 · 기준 A (당일 t=0)</b></td><td class="num"><b>118건</b></td><td class="num"><b>2.685% (1.33배)</b></td><td class="num"><b>2.098% (1.79배)</b></td><td class="num">+0.089%</td><td class="num">-0.060%</td><td class="num">-0.054%</td></tr>
+      <tr class="hi-row"><td><b>KRX 실제 공시 · 기준 B (장후 익일 보정)</b></td><td class="num"><b>118건</b></td><td class="num"><b>2.491% (1.23배)</b></td><td class="num"><b>1.923% (1.64배)</b></td><td class="num"><b>+0.354%</b></td><td class="num">+0.228%</td><td class="num">+0.097%</td></tr>
+      <tr><td>표 변경일 · 영업이익 상회(Beat)</td><td class="num">41건</td><td class="num">-</td><td class="num">-</td><td class="num">+0.210%</td><td class="num">-0.250%</td><td class="num">+0.060%</td></tr>
+      <tr class="out-row"><td>표 변경일 · 영업이익 하회(Miss)</td><td class="num">15건</td><td class="num">-</td><td class="num">-</td><td class="num">-0.240%</td><td class="num">-2.020%</td><td class="num"><b>-3.690%</b></td></tr>
+    </table>
+  </div>
+
+  <h3>3.3 재무 질문 3 · 추정치는 업종 안 어느 종목에서 가장 많이 빗나갔는가</h3>
+  <div class="callout"><b>핵심 결과:</b> 컨센서스가 존재하는 대형 6사(54분기) 평균 MAPE는 <b>22.49%</b>이며 <b>미래에셋증권(39.03%)</b>과 <b>한국금융지주(28.48%)</b>의 오차가 가장 컸다. 전체 시장(하회 56%)과 반대로 증권업은 <b>상회 74.1%(평균 편향 +13.65%)</b>로 보수적 추정 쏠림이 뚜렷했다.</div>
+  <p>나머지 14개 중소형 증권사는 애널리스트 추정치 자체가 부재한 '커버리지 사각지대'로 확인되었으며, 발표 전 6개월 수정 경로는 6개월 전 94.8% → 1개월 전 93.8% → 확정 100.0%로 발표 직전까지 보수적으로 유지되었다.</p>
+
+  <h3>3.4 재무 질문 4 · 부채비율이 높은 종목이 더 크게 흔들렸는가</h3>
+  <div class="callout"><b>핵심 결과:</b> 증권업 평균 부채비율은 <b>731%(중앙 797.6%)</b>에 달하지만 부채비율이 높다고 주가 변동성이 커지지는 않았다(일반 18개 r=+0.185). 업종 급락일(하위 10%, 62일)에서도 <b>저부채 그룹(2.95%)이 고부채 그룹(2.66%)보다 더 크게 흔들렸다</b>.</div>
+  <p>이는 고객예탁금·RP매도·발행어음 등 대형 우량사의 영업 자금이 회계상 부채로 계상되는 증권업 특유의 재무 구조 때문이다.</p>
+
+  <h3>3.5 재무 질문 5 · PBR이 1 아래인 종목은 2년 반 뒤 어떻게 됐는가</h3>
+  <div class="callout"><b>핵심 결과:</b> 시작 시점 20개 중 <b>19개(95.0%)가 저PBR(&lt;1.0)</b>이었고 2년 반 동안 <b>평균 +101.42%(중앙 +85.45%)</b> 상승했으나, 이익 유보에 따른 BPS 동반 증가로 <b>PBR 1.0배 이상으로 완전히 해소된 종목은 0개(0.0%)</b>였다.</div>
+  <div class="table-wrap">
+    <table>
+      <tr><th>종목명 (코드)</th><th class="num">24.04 시작 PBR</th><th class="num">26.09 아카이브 PBR</th><th class="num">26.12 추정 PBR</th><th class="num">평균 ROE</th><th class="num">누적수익률</th><th>해소 여부</th></tr>
+      <tr class="hi-row"><td><b>메리츠금융지주</b> <span class="code-sm">138040</span></td><td class="num">1.52배</td><td class="num">1.86배</td><td class="num"><b>1.95배</b></td><td class="num">25.70%</td><td class="num">+76.20%</td><td>원래 고PBR</td></tr>
+<tr class=""><td><b>미래에셋증권</b> <span class="code-sm">006800</span></td><td class="num">0.42배</td><td class="num">0.97배</td><td class="num"><b>0.99배</b></td><td class="num">8.25%</td><td class="num">+227.65%</td><td>저PBR 유지</td></tr>
+<tr class=""><td><b>NH투자증권</b> <span class="code-sm">005940</span></td><td class="num">0.51배</td><td class="num">0.87배</td><td class="num"><b>0.91배</b></td><td class="num">9.42%</td><td class="num">+119.87%</td><td>저PBR 유지</td></tr>
+<tr class=""><td><b>삼성증권</b> <span class="code-sm">016360</span></td><td class="num">0.49배</td><td class="num">0.82배</td><td class="num"><b>0.88배</b></td><td class="num">11.67%</td><td class="num">+121.64%</td><td>저PBR 유지</td></tr>
+<tr class=""><td><b>키움증권</b> <span class="code-sm">039490</span></td><td class="num">0.70배</td><td class="num">0.78배</td><td class="num"><b>0.88배</b></td><td class="num">16.05%</td><td class="num">+88.00%</td><td>저PBR 유지</td></tr>
+<tr class=""><td><b>한국금융지주</b> <span class="code-sm">071050</span></td><td class="num">0.44배</td><td class="num">0.67배</td><td class="num"><b>0.74배</b></td><td class="num">14.92%</td><td class="num">+148.18%</td><td>저PBR 유지</td></tr>
+<tr class="out-row"><td><b>SK증권</b> <span class="code-sm">001510</span></td><td class="num">0.39배</td><td class="num">0.65배</td><td class="num"><b>0.62배</b></td><td class="num">-0.04%</td><td class="num">+207.02%</td><td>저PBR 유지</td></tr>
+<tr class=""><td><b>신영증권</b> <span class="code-sm">001720</span></td><td class="num">0.32배</td><td class="num">0.50배</td><td class="num"><b>0.53배</b></td><td class="num">8.70%</td><td class="num">+99.53%</td><td>저PBR 유지</td></tr>
+<tr class=""><td><b>부국증권</b> <span class="code-sm">001270</span></td><td class="num">0.27배</td><td class="num">0.47배</td><td class="num"><b>0.44배</b></td><td class="num">7.31%</td><td class="num">+85.43%</td><td>저PBR 유지</td></tr>
+<tr class=""><td><b>유안타증권</b> <span class="code-sm">003470</span></td><td class="num">0.34배</td><td class="num">0.41배</td><td class="num"><b>0.44배</b></td><td class="num">5.46%</td><td class="num">+54.29%</td><td>저PBR 유지</td></tr>
+<tr class="out-row"><td><b>상상인증권</b> <span class="code-sm">001290</span></td><td class="num">0.32배</td><td class="num">0.39배</td><td class="num"><b>0.43배</b></td><td class="num">-3.81%</td><td class="num">+468.57%</td><td>저PBR 유지</td></tr>
+<tr class=""><td><b>교보증권</b> <span class="code-sm">030610</span></td><td class="num">0.29배</td><td class="num">0.45배</td><td class="num"><b>0.41배</b></td><td class="num">6.14%</td><td class="num">+62.31%</td><td>저PBR 유지</td></tr>
+<tr class=""><td><b>한화투자증권</b> <span class="code-sm">003530</span></td><td class="num">0.51배</td><td class="num">0.40배</td><td class="num"><b>0.40배</b></td><td class="num">2.88%</td><td class="num">+4.32%</td><td>저PBR 유지</td></tr>
+<tr class=""><td><b>다올투자증권</b> <span class="code-sm">030210</span></td><td class="num">0.31배</td><td class="num">0.38배</td><td class="num"><b>0.39배</b></td><td class="num">6.58%</td><td class="num">+22.76%</td><td>저PBR 유지</td></tr>
+<tr class=""><td><b>코리아에셋투자증권</b> <span class="code-sm">190650</span></td><td class="num">0.38배</td><td class="num">0.40배</td><td class="num"><b>0.39배</b></td><td class="num">8.62%</td><td class="num">+10.29%</td><td>저PBR 유지</td></tr>
+<tr class=""><td><b>한양증권</b> <span class="code-sm">001750</span></td><td class="num">0.27배</td><td class="num">0.37배</td><td class="num"><b>0.38배</b></td><td class="num">10.21%</td><td class="num">+85.45%</td><td>저PBR 유지</td></tr>
+<tr class=""><td><b>LS증권</b> <span class="code-sm">078020</span></td><td class="num">0.32배</td><td class="num">0.38배</td><td class="num"><b>0.37배</b></td><td class="num">6.01%</td><td class="num">+34.23%</td><td>저PBR 유지</td></tr>
+<tr class=""><td><b>DB증권</b> <span class="code-sm">016610</span></td><td class="num">0.16배</td><td class="num">0.30배</td><td class="num"><b>0.29배</b></td><td class="num">5.38%</td><td class="num">+120.05%</td><td>저PBR 유지</td></tr>
+<tr class=""><td><b>현대차증권</b> <span class="code-sm">001500</span></td><td class="num">0.26배</td><td class="num">0.26배</td><td class="num"><b>0.28배</b></td><td class="num">5.83%</td><td class="num">-14.39%</td><td>저PBR 유지</td></tr>
+<tr class=""><td><b>유진투자증권</b> <span class="code-sm">001200</span></td><td class="num">0.41배</td><td class="num">0.28배</td><td class="num"><b>0.28배</b></td><td class="num">5.07%</td><td class="num">-18.26%</td><td>저PBR 유지</td></tr>
+    </table>
+  </div>
+
+  <h2>4. 중간시험 보고서(midterm.md) vs 실제 데이터 대조 검증</h2>
+  <div class="table-wrap">
+    <table>
+      <tr><th>구분</th><th>중간시험 보고서 주장</th><th>실제 2.5년 데이터 검증 결과</th></tr>
+      <tr><td><b>일치 ①</b></td><td>만년 PBR 0.4~0.5배 저평가 진단 및 한투·키움의 고ROE 체력</td><td>시작 PBR 평균 0.43배(중앙 0.36배), 한투 0.44배(ROE 14.9%)·키움 0.70배(ROE 16.1%) 일치</td></tr>
+      <tr><td><b>일치 ②</b></td><td>금리 인하 기대 및 밸류업에 따른 증권주 전반 상승 국면</td><td>20개 평균 +100.2%(중앙 +85.4%), 71개 업종 중 시총 6위·동일 2위</td></tr>
+      <tr class="out-row"><td><b>어긋남 ①</b></td><td>PF 리스크가 적은 <b>키움증권</b>의 밸류업 수혜 우세 전망</td><td><b>한국금융지주(+148.2%)</b>가 <b>키움증권(+88.0%)</b>을 +60.2%p 앞섰고, 대형사 1위는 <b>미래에셋(+227.7%)</b></td></tr>
+      <tr class="out-row"><td><b>어긋남 ②</b></td><td>저평가 국면 완전 탈피 및 <b>PBR 1배 달성</b> 재평가 기대</td><td>저PBR 19개 중 2026년 말까지 <b>PBR 1.0배 돌파 종목 0개(0%)</b> (미래에셋 0.99배)</td></tr>
+      <tr class="out-row"><td><b>어긋남 ③</b></td><td>탄탄한 수익성(ROE)이 주가 상승의 핵심 동력이라는 전제</td><td>단순 수익률 최상위는 적자 동전주(상상인 +468.6%, SK +207.0%)가 차지</td></tr>
+    </table>
+  </div>
+
+  <h2>5. 결론 및 GitHub 재현 안내</h2>
+  <p>본 프로젝트의 모든 데이터 정제·분석 코드와 KRX KIND 실제 공시일 검증 결과는 GitHub 저장소에서 아래 순서로 완전히 재현할 수 있다.</p>
+  <pre>pip install -r requirements.txt
+cd code
+python extract_my_stocks.py        # 1) 아카이브에서 증권주 추출
+python merge_and_clean_sec20.py    # 2) 아카이브 + GitHub CSV 병합 및 우선주·오분류 정제
+python analyze_q1_to_q5.py         # 3) 5대 재무 질문 계산
+python fix_and_solve_q2.py         # 4) KRX KIND 실제 분기보고서 공시일(118건 · 15:30 보정) 검증</pre>
+</article>
+</body>
+</html>
