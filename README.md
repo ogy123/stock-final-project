@@ -7,11 +7,10 @@
 
 ## 최종 결과물
 
-- [1차 최종 통합 보고서 (전체 시장 시계열)](final_report_1st.md) · [PDF 인쇄용 HTML](03_presentation/report_1st.html)
-- [2차 최종 통합 보고서 (증권 업종 심층)](final_report_2nd.md) · [PDF 인쇄용 HTML](03_presentation/report_2nd.html)
-- [1차 인터랙티브 발표자료 (HTML)](03_presentation/presentation_1st.html)
-- [2차 인터랙티브 발표자료 (HTML)](03_presentation/presentation_2nd.html)
-- [GitHub Pages 프로젝트 대문](index.html)
+- [GitHub Pages 프로젝트 대문 (웹에서 바로 보기)](https://ogy123.github.io/stock-final-project/)
+- [1차 인터랙티브 발표자료 (웹 보기)](https://ogy123.github.io/stock-final-project/03_presentation/presentation_1st.html) · [1차 통합 보고서 (.md)](final_report_1st.md) · [PDF 인쇄용](https://ogy123.github.io/stock-final-project/03_presentation/report_1st.html)
+- [2차 인터랙티브 발표자료 (웹 보기)](https://ogy123.github.io/stock-final-project/03_presentation/presentation_2nd.html) · [2차 통합 보고서 (.md)](final_report_2nd.md) · [PDF 인쇄용](https://ogy123.github.io/stock-final-project/03_presentation/report_2nd.html)
+- [중간시험 보고서 (증권 업종 · 2차 대조 기준)](midterm.md)
 - [데이터 수집·병합·정제 파이프라인](00_data_pipeline/README.md)
 
 ## 질문별 상세 보고서 및 분석 자료
