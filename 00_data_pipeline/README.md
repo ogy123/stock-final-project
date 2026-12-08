@@ -1,6 +1,7 @@
 # 00. 데이터 수집·병합·정제 파이프라인
 
 ## 파이썬 스크립트 구성
+- `naver_stock_crawling.py`: 네이버 금융 모바일 API 기반 증권업종 일별 OHLCV 자동 수집·검증 크롤러 (`raw_github_daily/` 생성 원본, `.env` 환경변수로 메일 리포트 발송)
 - `extract_all_v2.py`: 1차 발표용 교수님 아카이브(`/mnt/data/stock`) 전체 시장 추출
 - `extract_my_stocks.py`: 2차 핵심 비교 종목(한국금융지주·키움증권) 시세·재무 추출
 - `copy_securities.py` / `find_defects.py` / `sector_landscape.py`: 증권주 아카이브 점검 및 결함 확인
