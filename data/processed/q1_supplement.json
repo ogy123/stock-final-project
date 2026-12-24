@@ -1,0 +1,203 @@
+{
+  "window_20d": {
+    "window_days": 20,
+    "n_start": 2475,
+    "n_end": 2603,
+    "n_union": 2718,
+    "n_both": 2360,
+    "by_topn": {
+      "10": {
+        "stay": 5,
+        "stay_pct": 50.0,
+        "drop_total": 5,
+        "drop_still_listed": 5,
+        "drop_delisted": 0,
+        "enter_total": 5,
+        "enter_existing": 5,
+        "enter_new_ipo": 0
+      },
+      "20": {
+        "stay": 14,
+        "stay_pct": 70.0,
+        "drop_total": 6,
+        "drop_still_listed": 6,
+        "drop_delisted": 0,
+        "enter_total": 6,
+        "enter_existing": 6,
+        "enter_new_ipo": 0
+      },
+      "30": {
+        "stay": 19,
+        "stay_pct": 63.3,
+        "drop_total": 11,
+        "drop_still_listed": 11,
+        "drop_delisted": 0,
+        "enter_total": 11,
+        "enter_existing": 11,
+        "enter_new_ipo": 0
+      },
+      "50": {
+        "stay": 42,
+        "stay_pct": 84.0,
+        "drop_total": 8,
+        "drop_still_listed": 8,
+        "drop_delisted": 0,
+        "enter_total": 8,
+        "enter_existing": 8,
+        "enter_new_ipo": 0
+      },
+      "100": {
+        "stay": 78,
+        "stay_pct": 78.0,
+        "drop_total": 22,
+        "drop_still_listed": 22,
+        "drop_delisted": 0,
+        "enter_total": 22,
+        "enter_existing": 18,
+        "enter_new_ipo": 4
+      }
+    }
+  },
+  "window_1d": {
+    "window_days": 1,
+    "n_start": 828,
+    "n_end": 2595,
+    "n_union": 2630,
+    "n_both": 793,
+    "by_topn": {
+      "10": {
+        "stay": 5,
+        "stay_pct": 50.0,
+        "drop_total": 5,
+        "drop_still_listed": 5,
+        "drop_delisted": 0,
+        "enter_total": 5,
+        "enter_existing": 5,
+        "enter_new_ipo": 0
+      },
+      "20": {
+        "stay": 14,
+        "stay_pct": 70.0,
+        "drop_total": 6,
+        "drop_still_listed": 6,
+        "drop_delisted": 0,
+        "enter_total": 6,
+        "enter_existing": 6,
+        "enter_new_ipo": 0
+      },
+      "30": {
+        "stay": 19,
+        "stay_pct": 63.3,
+        "drop_total": 11,
+        "drop_still_listed": 11,
+        "drop_delisted": 0,
+        "enter_total": 11,
+        "enter_existing": 11,
+        "enter_new_ipo": 0
+      },
+      "50": {
+        "stay": 41,
+        "stay_pct": 82.0,
+        "drop_total": 9,
+        "drop_still_listed": 9,
+        "drop_delisted": 0,
+        "enter_total": 9,
+        "enter_existing": 8,
+        "enter_new_ipo": 1
+      },
+      "100": {
+        "stay": 78,
+        "stay_pct": 78.0,
+        "drop_total": 22,
+        "drop_still_listed": 21,
+        "drop_delisted": 1,
+        "enter_total": 22,
+        "enter_existing": 13,
+        "enter_new_ipo": 9
+      }
+    }
+  },
+  "random_baselines": {
+    "n_stocks_start": 2475,
+    "median_2_5yr_log_vol": 0.8521,
+    "pure_permutation_expected": {
+      "10": 0.04,
+      "20": 0.16,
+      "30": 0.36,
+      "50": 1.01,
+      "100": 4.04
+    },
+    "gbm_independent_sim_mean": {
+      "10": 5.79,
+      "20": 12.26,
+      "30": 18.83,
+      "50": 34.3,
+      "100": 73.58
+    },
+    "gbm_independent_sim_std": {
+      "10": 1.16,
+      "20": 1.54,
+      "30": 1.89,
+      "50": 2.42,
+      "100": 2.92
+    }
+  },
+  "top5_sector_move": [
+    {
+      "sector": "출판",
+      "n_stocks": 8,
+      "mean_abs_move": 641.0,
+      "median_abs_move": 640.0,
+      "mean_signed_move": -329.0,
+      "median_rank_start": 1325.5,
+      "median_rank_end": 1685.0
+    },
+    {
+      "sector": "생명과학도구및서비스",
+      "n_stocks": 30,
+      "mean_abs_move": 533.2,
+      "median_abs_move": 512.5,
+      "mean_signed_move": -282.67,
+      "median_rank_start": 1377.0,
+      "median_rank_end": 1822.5
+    },
+    {
+      "sector": "전문소매",
+      "n_stocks": 3,
+      "mean_abs_move": 465.33,
+      "median_abs_move": 280.0,
+      "mean_signed_move": -465.33,
+      "median_rank_start": 1001.0,
+      "median_rank_end": 1668.0
+    },
+    {
+      "sector": "방송과엔터테인먼트",
+      "n_stocks": 50,
+      "mean_abs_move": 451.3,
+      "median_abs_move": 346.5,
+      "mean_signed_move": -427.5,
+      "median_rank_start": 1284.5,
+      "median_rank_end": 1971.5
+    },
+    {
+      "sector": "건강관리업체및서비스",
+      "n_stocks": 26,
+      "mean_abs_move": 450.12,
+      "median_abs_move": 435.5,
+      "mean_signed_move": -127.81,
+      "median_rank_start": 1488.5,
+      "median_rank_end": 1688.5
+    }
+  ],
+  "securities_sector_move": [
+    {
+      "sector": "증권",
+      "n_stocks": 27,
+      "mean_abs_move": 193.56,
+      "median_abs_move": 139.0,
+      "mean_signed_move": 117.56,
+      "median_rank_start": 509.0,
+      "median_rank_end": 437.0
+    }
+  ]
+}

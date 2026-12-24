@@ -1,0 +1,65 @@
+{
+  "source_file": "stock_daily.csv",
+  "period_start": "2024-03-27",
+  "period_end": "2026-09-02",
+  "n_dates": 591,
+  "total_rows": 2390358,
+  "total_unique_stocks": 4810,
+  "common_rows": 1477517,
+  "common_unique_stocks": 2732,
+  "kind_breakdown": [
+    {
+      "kind": "ETF/ETN(추정)",
+      "rows": 794907,
+      "n_stocks": 1844
+    },
+    {
+      "kind": "보통주(추정)",
+      "rows": 1477517,
+      "n_stocks": 2732
+    },
+    {
+      "kind": "스팩(추정)",
+      "rows": 49061,
+      "n_stocks": 151
+    },
+    {
+      "kind": "우선주(추정)",
+      "rows": 68873,
+      "n_stocks": 121
+    }
+  ],
+  "missing_counts": {
+    "close_na": 0,
+    "prev_close_na": 0,
+    "volume_na": 0,
+    "volume_zero_all": 91863,
+    "volume_zero_common": 45880,
+    "mktcap_na_common": 50,
+    "sector_missing_common": 31042,
+    "extreme_ret_gt_31pct_all": 450,
+    "extreme_ret_gt_31pct_common": 284
+  },
+  "listing_turnover_common": {
+    "present_both_ends": 2360,
+    "new_listed_after_start20": 257,
+    "delisted_before_end20": 129,
+    "shares_jump_gt_50pct_stocks": 541
+  },
+  "calendar_gaps_ge_8days": [
+    {
+      "prev_date": "2024-03-27",
+      "next_date": "2024-04-04",
+      "calendar_gap_days": 7
+    },
+    {
+      "prev_date": "2025-07-01",
+      "next_date": "2025-08-01",
+      "calendar_gap_days": 30
+    }
+  ],
+  "failed_files_total": 12716,
+  "failed_reasons": {
+    "핵심값 없음": 12716
+  }
+}

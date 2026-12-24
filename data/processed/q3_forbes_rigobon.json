@@ -1,0 +1,99 @@
+{
+  "n_sectors_K": 71,
+  "n_days": 591,
+  "full_period_pearson": 0.5738,
+  "full_period_spearman": 0.5073,
+  "by_pctl": {
+    "5": {
+      "down_th_pct": -3.88,
+      "up_th_pct": 3.2,
+      "n_down": 30,
+      "n_norm": 531,
+      "n_up": 30,
+      "delta_down": 1.752,
+      "delta_up": 4.048,
+      "all_pearson": {
+        "norm": 0.448,
+        "down_raw": 0.7245,
+        "down_fr": 0.5352,
+        "up_raw": 0.6821,
+        "up_fr": 0.3835
+      },
+      "all_spearman": {
+        "norm": 0.4513,
+        "down": 0.6415,
+        "up": 0.6731
+      },
+      "securities_pearson": {
+        "norm": 0.3987,
+        "down_raw": 0.7217,
+        "down_fr": 0.5321,
+        "up_raw": 0.4187,
+        "up_fr": 0.201
+      }
+    },
+    "10": {
+      "down_th_pct": -1.9,
+      "up_th_pct": 2.19,
+      "n_down": 60,
+      "n_norm": 471,
+      "n_up": 60,
+      "delta_down": 5.477,
+      "delta_up": 6.43,
+      "all_pearson": {
+        "norm": 0.385,
+        "down_raw": 0.6714,
+        "down_fr": 0.3353,
+        "up_raw": 0.6381,
+        "up_fr": 0.2909
+      },
+      "all_spearman": {
+        "norm": 0.397,
+        "down": 0.5628,
+        "up": 0.6073
+      },
+      "securities_pearson": {
+        "norm": 0.3135,
+        "down_raw": 0.6606,
+        "down_fr": 0.3268,
+        "up_raw": 0.4518,
+        "up_fr": 0.1827
+      }
+    },
+    "20": {
+      "down_th_pct": -0.83,
+      "up_th_pct": 1.41,
+      "n_down": 119,
+      "n_norm": 353,
+      "n_up": 119,
+      "delta_down": 14.375,
+      "delta_up": 12.049,
+      "all_pearson": {
+        "norm": 0.3306,
+        "down_raw": 0.6223,
+        "down_fr": 0.1987,
+        "up_raw": 0.5557,
+        "up_fr": 0.182
+      },
+      "all_spearman": {
+        "norm": 0.3274,
+        "down": 0.5072,
+        "up": 0.4938
+      },
+      "securities_pearson": {
+        "norm": 0.2354,
+        "down_raw": 0.646,
+        "down_fr": 0.211,
+        "up_raw": 0.4175,
+        "up_fr": 0.1262
+      }
+    }
+  },
+  "rolling_60d_summary": {
+    "min_val": 0.2202,
+    "min_date": "2024-07-24",
+    "max_val": 0.7246,
+    "max_date": "2024-10-09",
+    "mean_val": 0.5471
+  }
+}

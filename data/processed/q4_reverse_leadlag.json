@@ -1,0 +1,20 @@
+{
+  "price_jump_ge_5pct": {
+    "n_obs": 83585,
+    "t0_vol_ratio_med": 1.827,
+    "t1_vol_ratio_med": 1.169,
+    "t1_5_vol_ratio_med": 1.106
+  },
+  "price_drop_le_m5pct": {
+    "n_obs": 72769,
+    "t0_vol_ratio_med": 0.96,
+    "t1_vol_ratio_med": 0.744,
+    "t1_5_vol_ratio_med": 0.733
+  },
+  "price_normal_within_2pct": {
+    "n_obs": 861583,
+    "t0_vol_ratio_med": 0.632,
+    "t1_vol_ratio_med": 0.675,
+    "t1_5_vol_ratio_med": 0.803
+  }
+}

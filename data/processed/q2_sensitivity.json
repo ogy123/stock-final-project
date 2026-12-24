@@ -1,0 +1,25 @@
+{
+  "n_valid_sectors": 71,
+  "vw_simple_top5": {
+    "전기장비": 388.94,
+    "복합기업": 366.76,
+    "반도체와반도체장비": 254.05,
+    "우주항공과국방": 218.75,
+    "석유와가스": 209.33
+  },
+  "vw_simple_bot5": {
+    "출판": -56.99,
+    "디스플레이패널": -50.35,
+    "디스플레이장비및부품": -45.02,
+    "화학": -42.74,
+    "가정용품": -42.3
+  },
+  "vw_securities_rank": 8,
+  "vw_securities_cum_pct": 204.73,
+  "ew_securities_rank": 2,
+  "ew_securities_cum_pct": 170.04,
+  "daily_cross_sectional_std_mean_vw_pct": 1.897,
+  "daily_cross_sectional_std_mean_ew_pct": 1.229,
+  "full_period_std_simple_vw_pct": 93.13,
+  "full_period_std_log_vw_pct": 54.26
+}

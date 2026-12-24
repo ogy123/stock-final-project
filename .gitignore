@@ -1,0 +1,21 @@
+# Raw HTML archive & large intermediate CSV/GZ files
+data/raw/
+stock_daily.csv
+failed_files.csv
+sec22_archive_daily.csv
+sec22_archive_fin.csv.gz
+sec22_merged_daily.csv
+my_stocks_financials_history.csv.gz
+*.xls
+*.xlsx
+
+# Secrets & environment variables
+.env
+.env.*
+
+# Python & Jupyter caches
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
