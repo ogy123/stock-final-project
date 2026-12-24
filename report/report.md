@@ -136,7 +136,7 @@ $$r_{i,t} = \frac{P_{i,t}}{P_{i,t-1}} - 1, \qquad CR_i = \prod_{t=1}^{T} (1 + r_
 Comin & Philippon(2005)은 미국 상장기업 데이터를 대상으로 산업 내 시가총액·영업이익 상위 리더 기업의 5년 이탈률(Turnover of Industry Leaders)을 추적하여, 기술 변화와 경쟁 심화로 시장 주도 기업의 교체 속도가 장기적으로 빨라졌음을 실증하였다. 국내 주식시장 전체 보통주를 대상으로 최근 2.5년의 시가총액 순위 교체율과 업종별 이동 크기를 직접 다룬 학술 논문은 RISS·Google Scholar 검색에서 찾지 못하였다.
 
 #### 3) 정의
-초기 8거래일의 코스피 단독 수집 결함을 피하기 위해 시작 구간($t_0$, `2024-03-27 ~ 04-30`, 첫 20거래일)과 끝 구간($t_1$, `2026-08-06 ~ 09-02`, 마지막 20거래일)의 평균 시가총액 $'\overline{\text{Cap}}_{i,t_0}, \overline{\text{Cap}}_{i,t_1}'$로 내림차순 순위 $'\text{rank}_{i,t_0}, \text{rank}_{i,t_1}'$을 매겼다. 시작과 끝 종목을 **외부 결합(Outer Join)**하여 상장폐지와 신규상장을 모두 보존하였다.
+초기 8거래일의 코스피 단독 수집 결함을 피하기 위해 시작 구간($t_0$, `2024-03-27 ~ 04-30`, 첫 20거래일)과 끝 구간($t_1$, `2026-08-06 ~ 09-02`, 마지막 20거래일)의 평균 시가총액 $`\overline{\text{Cap}}_{i,t_0}, \overline{\text{Cap}}_{i,t_1}`$로 내림차순 순위 $`\text{rank}_{i,t_0}, \text{rank}_{i,t_1}`$을 매겼다. 시작과 끝 종목을 **외부 결합(Outer Join)**하여 상장폐지와 신규상장을 모두 보존하였다.
 
 $$\text{Stay}_N = \left\vert \text{Top}_N(t_0) \cap \text{Top}_N(t_1) \right\vert, \qquad M_s = \frac{1}{|I_s|} \sum_{i \in I_s} \left\vert \text{rank}_{i,t_0} - \text{rank}_{i,t_1} \right\vert$$
 
@@ -500,7 +500,7 @@ $$e_{i,q} = \frac{A_{i,q} - F_{i,q}}{\left\vert F_{i,q} \right\vert} \times 100,
 Christie(1982)는 미국 주식에서 기업의 재무 레버리지(부채/자기자본)가 높을수록 자기자본 주가 변동성이 커진다는 '레버리지 효과(Leverage Effect)'를 이론·실증적으로 입증하였다. 다만 이 이론은 차입금 중심의 비금융 제조기업을 전제로 하며, 고객예탁금·RP매도가 부채로 계상되는 국내 증권업 내부를 직접 검증한 국내 논문은 찾지 못하였다.
 
 #### 3) 정의
-연간 확정 재무제표의 평균 부채비율 $\text{DebtRatio}_i$와 전체 621거래일 연율화 변동성 $'\sigma_i^{\text{ann}}'$, 그리고 업종 동일가중 수익률 $'R_{m,t}^{\text{sec}}'$의 하위 10%(`-2.25%` 이하, 62거래일) 급락일 변동성과 평상시(559거래일) 변동성을 각각 정의하였다.
+연간 확정 재무제표의 평균 부채비율 $`\text{DebtRatio}_i`$와 전체 621거래일 연율화 변동성 $`\sigma_i^{\text{ann}}`$, 그리고 업종 동일가중 수익률 $`R_{m,t}^{\text{sec}}`$의 하위 10%(`-2.25%` 이하, 62거래일) 급락일 변동성과 평상시(559거래일) 변동성을 각각 정의하였다.
 
 $$\text{DebtRatio}_i = \frac{\text{부채총계}_i}{\text{자본총계}_i} \times 100, \qquad \sigma_i^{\text{ann}} = \text{sd}(r_{i,t}) \times \sqrt{252} \times 100$$
 
