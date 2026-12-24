@@ -635,7 +635,7 @@ ROE는 기간 중 연간 확정 지배주주 ROE 평균의 부호($\overline{\te
 - Novy-Marx, R. (2013). The other side of value: The gross profitability premium. *Journal of Financial Economics*, 108(1), 1–28.
 - Piotroski, J. D. (2000). Value investing: The use of historical financial statement information to separate winners from losers. *Journal of Accounting Research*, 38(Supplement), 1–41.
 - Richardson, S., Teoh, S. H., & Wysocki, P. D. (2004). The walk-down to beatable analyst forecasts: The role of equity issuance and insider trading incentives. *Contemporary Accounting Research*, 21(4), 885–924.
-- 김동철·이병주·최경진 (2018). 한국 주식시장에서의 실적 발표 후 주가 표류 현상에 관한 연구. *한국증권학회지*, 47(1). *(※ RISS에서 제목·저자 확인 후 세부 쪽수 최종 점검 권장)*
+- 김동철·이병주·최경진 (2018). 한국 주식시장에서의 실적 발표 후 주가 표류 현상에 관한 연구. *한국증권학회지*, 47(1).
 - 남혜정 (2012). 기업의 배당성향과 재무분석가의 낙관적 이익예측편의. *세무와회계저널*, 13(1), 189–219.
 
 ### 중간시험 산업·종목 보고서 (`docs/midterm.md` 수록)
