@@ -400,7 +400,9 @@ Bernard & Thomas(1989)는 미국 주식시장에서 실적 발표 당일 주가�
 #### 3) 정의
 증권 20종목 동일가중 일간 수익률 $R_{m,t}^{\text{sec}}$을 벤치마크로 삼아 사건일 $t^*$ 기준 $\tau \in [-10, +10]$의 누적 초과수익률과 실적 충격을 정의하였다.
 
-$$\text{CAR}_i(\tau) = \sum_{t=t^*-10}^{t^*+\tau} \left(r_{i,t} - R_{m,t}^{\text{sec}}\right) - \text{CAR}_i(-1), \qquad \text{Shock}_{i,q} = \frac{\text{Actual}_{i,q} - \text{Est}_{i,q}}{\left\vert \text{Est}_{i,q} \right\vert}$$
+$$
+\text{CAR}_i(\tau) = \sum_{t=t^{\ast}-10}^{t^{\ast}+\tau} \left(r_{i,t} - R_{m,t}^{\text{sec}}\right) - \text{CAR}_i(-1), \qquad \text{Shock}_{i,q} = \frac{\text{Actual}_{i,q} - \text{Est}_{i,q}}{\left\vert \text{Est}_{i,q} \right\vert}
+$$
 
 실적 발표일 $t^*$는 두 가지 정의로 비교하였다: ① **네이버 실적표 변경일(181건)** — `기업실적분석` 표에 분기 확정치가 전날과 달라져 최초 반영된 날(추정치 `(E)`만 바뀐 날은 제외, 추정치 비교 가능 56건: 상회 41·하회 15), ② **KRX KIND 실제 최초 공시일(118건)** — `[정정]` 10건을 제외하고, 장 마감(15:30) 이후 공시(89건, 75.4%)를 당일 유지하는 **기준 A**와 익거래일로 이월하는 **기준 B**로 나누어 계산하였다.
 
