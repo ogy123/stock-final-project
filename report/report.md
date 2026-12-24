@@ -112,7 +112,7 @@
 | `sec20_summary_q145.csv` | 증권 종목 1개 | `code`, `name`, `누적수익률(%)`, `연율화변동성(%)`, `영업이익률`, `부채비율` | 20 | 재무 1·4·5 |
 | `sec20_krx_earnings_dates.csv` | 공시 1건 | `code`, `분석종목명`, `event_date`, `event_time`, `is_after_close`, `공시제목` | 118 | 재무 2 |
 
-*(이 외에 요약 JSON 파일 6종 — `data_defects_summary.json`, `q1_supplement.json`, `q1_top_stocks.json`, `q2_semiannual_spread.json`, `q2_sensitivity.json`, `q3_forbes_rigobon.json`, `q4_reverse_leadlag.json`, `sec20_presentation_data.json` — 이 동일 폴더에 함께 저장되어 있다.)*
+*(이 외에 요약 JSON 파일 8종 — `data_defects_summary.json`, `q1_supplement.json`, `q1_top_stocks.json`, `q2_semiannual_spread.json`, `q2_sensitivity.json`, `q3_forbes_rigobon.json`, `q4_reverse_leadlag.json`, `sec20_presentation_data.json` — 이 동일 폴더에 함께 저장되어 있다.)*
 
 ---
 
@@ -140,7 +140,7 @@ Comin & Philippon(2005)은 미국 상장기업 데이터를 대상으로 산업 
 
 $$\text{Stay}_N = \left\vert \text{Top}_N(t_0) \cap \text{Top}_N(t_1) \right\vert, \qquad M_s = \frac{1}{|I_s|} \sum_{i \in I_s} \left\vert \text{rank}_{i,t_0} - \text{rank}_{i,t_1} \right\vert$$
 
-여기서 $\text{Top}_N(t)$는 시점 $t$의 시가총액 상위 $N$개 종목 집합, $I_s$는 시작과 끝 모두에 존재하는 업종 $s$의 보통주 집합이다. 무작위 기준선은 두 가지를 두었다: ① 완전 무작위 순열 기대값 $E[\text{Stay}_N] = N^2 / M_0$ ($M_0=2,475$), ② 시작 시가총액에 전체 보통주의 2.5년 중앙 변동성($\sigma = 0.8521$)을 독립 로그정규 충격으로 곱하는 기하브라운운동(GBM) 500회 시뮬레이션 평균이다. Comin & Philippon(2005)은 5년 단위 산업별 순위를 썼으나 본 연구는 아카이브 기간(2.5년)에 맞춰 전체 시장 통합 순위를 적용하였다.
+여기서 $\text{Top}_N(t)$는 시점 $t$의 시가총액 상위 $N$개 종목 집합, $I_s$는 시작과 끝 모두에 존재하는 업종 $s$의 보통주 집합이다. 무작위 기준선은 두 가지를 두었다: ① 완전 무작위 순열 기값 $E[\text{Stay}_N] = N^2 / M_0$ ($M_0=2,475$), ② 시작 시가총액에 전체 보통주의 2.5년 중앙 변동성($\sigma = 0.8521$)을 독립 로그정규 충격으로 곱하는 기하브라운운동(GBM) 500회 시뮬레이션 평균이다. Comin & Philippon(2005)은 5년 단위 산업별 순위를 썼으나 본 연구는 아카이브 기간(2.5년)에 맞춰 전체 시장 통합 순위를 적용하였다.
 
 #### 4) 자료
 보통주 중 시가총액이 양수인 종목을 외부 결합한 결과 총 **2,718종목**(시작 구간 2,475종목, 끝 구간 2,603종목, 양끝 공통 2,360종목, 신규상장 257종목, 상장폐지·소멸 129종목)이 포함되었다. 업종별 순위 이동 $M_s$는 양끝 공통 종목 3개 이상인 71개 업종으로 계산하였다.
