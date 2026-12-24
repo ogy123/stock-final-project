@@ -636,7 +636,7 @@ ROE는 기간 중 연간 확정 지배주주 ROE 평균의 부호($\overline{\te
 - Piotroski, J. D. (2000). Value investing: The use of historical financial statement information to separate winners from losers. *Journal of Accounting Research*, 38(Supplement), 1–41.
 - Richardson, S., Teoh, S. H., & Wysocki, P. D. (2004). The walk-down to beatable analyst forecasts: The role of equity issuance and insider trading incentives. *Contemporary Accounting Research*, 21(4), 885–924.
 - 이병주·김동철·최경진 (2018). 차익거래 제한요인이 이익공시 후 주가지연현상에 미치는 영향. *한국증권학회지*, 47(4), 673–707.
-- - 남혜정 (2012). 기업의 배당성향과 재무분석가의 낙관적 이익예측편의. *세무와회계저널*, 13(1), 189–219.
+- 남혜정 (2012). 기업의 배당성향과 재무분석가의 낙관적 이익예측편의. *세무와회계저널*, 13(1), 189–219.
 
 ### 중간시험 산업·종목 보고서 (`docs/midterm.md` 수록)
 - NH투자증권 (2026.08.12). *증권: PF 구조조정과 밸류업의 줄다리기*.
