@@ -136,7 +136,7 @@ $$r_{i,t} = \frac{P_{i,t}}{P_{i,t-1}} - 1, \qquad CR_i = \prod_{t=1}^{T} (1 + r_
 Comin & Philippon(2005)은 미국 상장기업 데이터를 대상으로 산업 내 시가총액·영업이익 상위 리더 기업의 5년 이탈률(Turnover of Industry Leaders)을 추적하여, 기술 변화와 경쟁 심화로 시장 주도 기업의 교체 속도가 장기적으로 빨라졌음을 실증하였다. 국내 주식시장 전체 보통주를 대상으로 최근 2.5년의 시가총액 순위 교체율과 업종별 이동 크기를 직접 다룬 학술 논문은 RISS·Google Scholar 검색에서 찾지 못하였다.
 
 #### 3) 정의
-초기 8거래일의 코스피 단독 수집 결함을 피하기 위해 시작 구간($t_0$, `2024-03-27 ~ 04-30`, 첫 20거래일)과 끝 구간($t_1$, `2026-08-06 ~ 09-02`, 마지막 20거래일)의 평균 시가총액 $'overline{\text{Cap}}_{i,t_0}, \overline{\text{Cap}}_{i,t_1}'$로 내림차순 순위 $'text{rank}_{i,t_0}, \text{rank}_{i,t_1}'$을 매겼다. 시작과 끝 종목을 **외부 결합(Outer Join)**하여 상장폐지와 신규상장을 모두 보존하였다.
+초기 8거래일의 코스피 단독 수집 결함을 피하기 위해 시작 구간($t_0$, `2024-03-27 ~ 04-30`, 첫 20거래일)과 끝 구간($t_1$, `2026-08-06 ~ 09-02`, 마지막 20거래일)의 평균 시가총액 $'\overline{\text{Cap}}_{i,t_0}, \overline{\text{Cap}}_{i,t_1}'$로 내림차순 순위 $'\text{rank}_{i,t_0}, \text{rank}_{i,t_1}'$을 매겼다. 시작과 끝 종목을 **외부 결합(Outer Join)**하여 상장폐지와 신규상장을 모두 보존하였다.
 
 $$\text{Stay}_N = \left\vert \text{Top}_N(t_0) \cap \text{Top}_N(t_1) \right\vert, \qquad M_s = \frac{1}{|I_s|} \sum_{i \in I_s} \left\vert \text{rank}_{i,t_0} - \text{rank}_{i,t_1} \right\vert$$
 
